@@ -1,0 +1,173 @@
+:root {
+    --primary: #4e54c8;
+    --secondary: #8f94fb;
+    --accent: #ff6b6b;
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+    --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    --radius: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Pretendard', 'Nanum Gothic', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* Header Styles */
+header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+/* Main Content Styles */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 800px;
+    width: 100%;
+}
+
+.menu-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 30px;
+    text-decoration: none;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary);
+}
+
+.icon-box {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    transition: transform 0.4s ease;
+}
+
+.menu-card:hover .icon-box {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.menu-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.menu-card p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* Specific Card Accents */
+.card-1 {
+    border-top: 5px solid #ff9f43;
+}
+
+/* Word */
+.card-2 {
+    border-top: 5px solid #4a90e2;
+}
+
+/* Math */
+.card-3 {
+    border-top: 5px solid #6b8e23;
+}
+
+/* Poem */
+.card-4 {
+    border-top: 5px solid #63ad73;
+}
+
+/* Positive Book */
+
+/* Footer Styles */
+.footer-author {
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.8);
+    padding: 10px 20px;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .menu-card {
+        height: auto;
+        padding: 25px;
+    }
+
+    .icon-box {
+        font-size: 3rem;
+    }
+
+    .footer-author {
+        bottom: 10px;
+        right: 15px;
+        font-size: 0.9rem;
+    }
+}
